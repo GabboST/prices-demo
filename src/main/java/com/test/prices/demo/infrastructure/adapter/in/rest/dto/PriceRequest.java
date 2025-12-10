@@ -1,4 +1,4 @@
-package com.test.prices.demo.infrastructure.adapter.in.rest.mapper;
+package com.test.prices.demo.infrastructure.adapter.in.rest.dto;
 
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;

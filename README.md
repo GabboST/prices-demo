@@ -4,7 +4,7 @@
 
 ## 📋 Descripción
 
-Servicio REST de consulta de precios implementado con Spring Boot y Arquitectura Hexagonal (Puertos y Adaptadores).
+Servicio REST de consulta de precios implementado con Spring Boot y Arquitectura Hexagonal (Puertos y Adaptadores) para prueba tecnica.
 
 ## 🏗️ Arquitectura
 
@@ -15,36 +15,48 @@ src/main/java/com/inditex/pricing/
 ├── domain/                          # Capa de Dominio
 │   ├── model/
 │   │   ├── Price.java              # Entidad de dominio
-│   │   └── PriceQuery.java         # Value Object
+│   │   ├── vo/                     # Value Objects que representan conceptos del dominio
+│   │       ├── BrandId.java         # Value Object
+│   │       ├── ProductId.java       # Value Object
+│   │       └── Money.java          # Value Object
+│   │
 │   └── port/
 │       ├── in/
-│       │   └── GetPriceUseCase.java    # Puerto de entrada
+│       │   └── PriceUseCase.java    # Puerto de entrada
 │       └── out/
 │           └── PriceRepositoryPort.java # Puerto de salida
 │
 ├── application/                     # Capa de Aplicación
+│   │
 │   └── service/
-│       └── PriceService.java       # Implementación del caso de uso
+│   │    └── PriceService.java       # Implementación del caso de uso
+│   │
+│   └── command/
+│        └── GetPriceCommand.java    # Comando para la consulta de precios
+│
 │
 └── infrastructure/                  # Capa de Infraestructura
-    └── adapter/
-        ├── in/
-        │   └── rest/
-        │       ├── PriceController.java
-        │       ├── dto/
-        │       │   ├── PriceRequest.java
-        │       │   └── PriceResponse.java
-        │       └── mapper/
-        │           └── PriceRestMapper.java
-        └── out/
-            └── persistence/
-                ├── PriceRepositoryAdapter.java
-                ├── entity/
-                │   └── PriceEntity.java
-                ├── repository/
-                │   └── PriceJpaRepository.java
-                └── mapper/
-                    └── PriceMapper.java
+│    └── adapter/
+│        ├── in/
+│        │   └── rest/
+│        │       ├── PriceController.java
+│        │       ├── dto/
+│        │       │   ├── PriceRequest.java
+│        │       │   └── PriceResponse.java
+│        │       └── mapper/
+│        │           └── PriceRestMapper.java
+│        └── out/
+│            └── persistence/
+│                ├── PriceRepositoryAdapter.java                # Implementación del puerto de salida del domain
+│                ├── entity/
+│                │   └── PriceEntity.java                       #entidad JPA de Price
+│                ├── repository/
+│                │   └── PriceJpaRepository.java                # interfaz Repositorio JPA
+│                └── mapper/
+│                    └── PriceMapper.java                       # Mapper entre entidad JPA y entidad de dominio
+│
+│____PricesDemoApplication.java          # Clase principal de Spring Boot
+                   
 ```
 
 ### Capas de la Arquitectura
