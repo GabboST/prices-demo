@@ -1,4 +1,4 @@
-package com.test.prices.prices_demo;
+package com.test.prices.demo;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -6,8 +6,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class PricesDemoApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(PricesDemoApplication.class, args);
-	}
+    public static void main(String[] args) {
+        SpringApplication.run(PricesDemoApplication.class, args);
+    }
 
 }
