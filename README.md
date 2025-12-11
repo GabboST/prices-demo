@@ -97,7 +97,7 @@ mvn spring-boot:run
 Consulta el precio aplicable según fecha, producto y marca.
 
 **Parámetros:**
-- `applicationDate`: Fecha de aplicación (formato: yyyy-MM-dd-HH.mm.ss)
+- `applicationDate`: Fecha de aplicación (formato: yyyy-MM-ddTHH:mm:ss)
 - `productId`: ID del producto
 - `brandId`: ID de la marca
 
