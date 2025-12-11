@@ -6,7 +6,7 @@ import com.test.prices.demo.domain.model.vo.ProductId;
 
 import java.time.LocalDateTime;
 
-public record Price(BrandId brandId,
+public record Price(Long id, BrandId brandId,
                     ProductId productId,
                     Long priceList,
                     LocalDateTime startDate,

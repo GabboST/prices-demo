@@ -92,7 +92,7 @@ mvn spring-boot:run
 
 ## 🔍 API Endpoint
 
-### GET /api/v1/prices
+### GET /api/v1/prices/applicable
 
 Consulta el precio aplicable según fecha, producto y marca.
 
@@ -103,12 +103,13 @@ Consulta el precio aplicable según fecha, producto y marca.
 
 **Ejemplo:**
 ```bash
-curl "http://localhost:8080/api/v1/prices?applicationDate=2020-06-14-10.00.00&productId=35455&brandId=1"
+curl "http://localhost:8080/api/v1/prices/applicable?applicationDate=2020-06-14T10:00:00&productId=35455&brandId=1"
 ```
 
 **Respuesta exitosa (200):**
 ```json
 {
+  "id" : 1,
   "productId": 35455,
   "brandId": 1,
   "priceList": 1,

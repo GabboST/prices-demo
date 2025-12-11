@@ -12,6 +12,7 @@ public class PriceRestMapper {
         }
 
         return new PriceResponse(
+                price.id(),
                 price.productId().id(),
                 price.brandId().id(),
                 price.priceList(),

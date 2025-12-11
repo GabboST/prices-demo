@@ -1,16 +1,18 @@
-package com.test.prices.demo.infrastructure.adapter.in;
+package com.test.prices.demo.infrastructure.adapter.in.rest;
 
 import com.test.prices.demo.application.command.GetPriceCommand;
-import com.test.prices.demo.domain.port.in.PriceUseCase;
+import com.test.prices.demo.application.port.in.PriceUseCase;
 import com.test.prices.demo.infrastructure.adapter.in.rest.dto.PriceResponse;
-import com.test.prices.demo.infrastructure.adapter.in.rest.dto.PriceRequest;
 import com.test.prices.demo.infrastructure.adapter.in.rest.mapper.PriceRestMapper;
-import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDateTime;
 
 @RestController
 @RequestMapping("/api/v1/prices")
@@ -22,13 +24,16 @@ public class PriceController {
     private final PriceUseCase priceUseCase;
     private final PriceRestMapper mapper;
 
-    @GetMapping
-    public ResponseEntity<PriceResponse> getPrice(@Valid @ModelAttribute PriceRequest request) {
+    @GetMapping(value = "/applicable")
+    public ResponseEntity<PriceResponse> getApplicablePrice(
+           @RequestParam @NotNull @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime applicationDate,
+           @RequestParam @NotNull Long productId,
+           @RequestParam @NotNull Long brandId) {
 
-        log.info("applicationDate={}, productId={}, brandId={}",
-                request.getApplicationDate(), request.getProductId(), request.getBrandId());
+        log.info("PriceController.getApplicablePrice request applicationDate={}, productId={}, brandId={}",
+                applicationDate, productId, brandId);
 
-        var priceCommand = new GetPriceCommand(request.getProductId(), request.getBrandId(), request.getApplicationDate());
+        var priceCommand = new GetPriceCommand(productId, brandId, applicationDate);
 
         var price = priceUseCase.getApplicablePrice(priceCommand);
 
@@ -36,7 +41,7 @@ public class PriceController {
                 .map(mapper::toResponse)
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> {
-                    log.debug("not price found for criteria");
+                    log.debug("PriceController.getApplicablePrice not price found for criteria");
                     return ResponseEntity.notFound().build();
                 });
     }
