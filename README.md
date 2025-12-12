@@ -21,15 +21,18 @@ src/main/java/com/inditex/pricing/
 │   │       └── Money.java          # Value Object
 │   │
 │   └── port/
-│       ├── in/
-│       │   └── PriceUseCase.java    # Puerto de entrada
-│       └── out/
-│           └── PriceRepositoryPort.java # Puerto de salida
+│   │    └── out/
+│   │        └── PriceRepositoryPort.java # Puerto de salida
+│   └── service/
+│       └── PriceService.java       # logica de negocio de price pura
 │
 ├── application/                     # Capa de Aplicación
 │   │
+│   └── port/
+│   │    ├── in/
+│   │         └── PriceUseCase.java    # caso de uso de price puerto de entrada
 │   └── service/
-│   │    └── PriceService.java       # Implementación del caso de uso
+│   │    └── PriceUseCaseImpl.java       # Implementación del caso de uso
 │   │
 │   └── command/
 │        └── GetPriceCommand.java    # Comando para la consulta de precios
@@ -39,11 +42,11 @@ src/main/java/com/inditex/pricing/
 │    └── adapter/
 │        ├── in/
 │        │   └── rest/
-│        │       ├── PriceController.java
-│        │       ├── dto/
+│        │       ├── PriceController.java           #controlador de price
+│        │       ├── dto/                       
 │        │       │   ├── PriceRequest.java
 │        │       │   └── PriceResponse.java
-│        │       └── mapper/
+│        │       └── mapper/        
 │        │           └── PriceRestMapper.java
 │        └── out/
 │            └── persistence/
