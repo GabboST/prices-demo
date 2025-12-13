@@ -10,7 +10,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 import java.time.LocalDateTime;
 
@@ -22,7 +25,6 @@ import java.time.LocalDateTime;
 public class PriceController {
 
     private final PriceUseCase priceUseCase;
-    private final PriceRestMapper mapper;
 
     @GetMapping(value = "/applicable")
     public ResponseEntity<PriceResponse> getApplicablePrice(
@@ -38,7 +40,7 @@ public class PriceController {
         var price = priceUseCase.getApplicablePrice(priceCommand);
 
         return price
-                .map(mapper::toResponse)
+                .map(PriceRestMapper::toResponse)
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> {
                     log.debug("PriceController.getApplicablePrice not price found for criteria");
