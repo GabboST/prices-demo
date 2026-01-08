@@ -44,7 +44,6 @@ src/main/java/com/inditex/pricing/
 │        │   └── rest/
 │        │       ├── PriceController.java           #controlador de price
 │        │       ├── dto/                       
-│        │       │   ├── PriceRequest.java
 │        │       │   └── PriceResponse.java
 │        │       └── mapper/        
 │        │           └── PriceRestMapper.java

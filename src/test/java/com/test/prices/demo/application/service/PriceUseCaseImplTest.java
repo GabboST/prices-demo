@@ -38,4 +38,15 @@ class PriceUseCaseImplTest {
         var price = priceUseCase.getApplicablePrice(command);
         Assertions.assertNotNull(price);
     }
+
+    @Test
+    void getApplicablePrice_exception_in_command() {
+        var date = LocalDateTime.parse("2020-06-14T10:00:00");
+        Assertions.assertThrows(IllegalArgumentException.class, () -> new GetPriceCommand(1L, null, date));
+
+        Assertions.assertThrows(IllegalArgumentException.class, () -> new GetPriceCommand(null, 1L, date));
+
+        Assertions.assertThrows(IllegalArgumentException.class, () -> new GetPriceCommand(1L, 1L, null));
+
+    }
 }
